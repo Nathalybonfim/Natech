@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NATECH Soluções em T.I. | Sites, Sistemas e Suporte Técnico</title>
+  <title>Natech Soluções em T.I. | Sites, Sistemas e Suporte Técnico</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  
   <meta name="description" content="Desenvolvimento de sites, landing pages, sistemas web sob medida e suporte técnico especializado em manutenção de computadores." />
   
-  <!-- Tailwind CSS via CDN -->
   <script src="https://tailwindcss.com"></script>
   
-  <!-- Fontes Google: Inter e Roboto Slab (para combinar com a tipografia do logo) -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Slab:wght@600;700&display=swap" rel="stylesheet">
@@ -22,10 +19,10 @@
         extend: {
           colors: {
             natech: {
-              dark: '#083358',     // Azul profundo do fundo do logo
-              medium: '#0d477a',   // Variação para hover e cards
-              cyan: '#38bdf8',     // Azul claro dos olhos do robô
-              heart: '#ef4444',    // Vermelho do coração do robô
+              dark: '#083358',
+              medium: '#0d477a',
+              cyan: '#38bdf8',
+              heart: '#ef4444',
             }
           },
           fontFamily: {
@@ -42,17 +39,14 @@
   <!-- CABEÇALHO / NAVBAR -->
   <header class="bg-natech-dark text-white sticky top-0 z-50 shadow-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logo -->
       <a href="#" class="flex items-center gap-3 group">
-        <!-- Substitua o src pelo arquivo recortado do robô ou logo completo -->
-        <img src="logo-natech.png" alt="Logo Natech Soluções em T.I." class="h-12 w-auto object-contain rounded" />
+        <img src="logo-natech.jpg" alt="Logo Natech Soluções em T.I." class="h-12 w-auto object-contain rounded" />
         <div>
           <span class="font-slab text-xl tracking-wider font-bold block leading-none">NATECH</span>
           <span class="text-[11px] tracking-[0.2em] text-sky-300 uppercase">Soluções em T.I.</span>
         </div>
       </a>
 
-      <!-- Links de Navegação (Desktop) -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
         <a href="#servicos" class="hover:text-sky-300 transition">Serviços</a>
         <a href="#projetos" class="hover:text-sky-300 transition">Portfólio</a>
@@ -62,18 +56,16 @@
         </a>
       </nav>
 
-      <!-- Botão Mobile -->
       <a href="#contato" class="md:hidden bg-sky-500 text-natech-dark text-xs font-bold px-3.5 py-2 rounded-lg">
         Contato
       </a>
     </div>
   </header>
 
-  <!-- HERO SECTION (PRIMEIRA DOBRA) -->
+  <!-- HERO SECTION -->
   <section class="bg-natech-dark text-white py-20 lg:py-28 relative overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       
-      <!-- Texto Principal -->
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-medium text-sky-300">
           <span class="w-2 h-2 rounded-full bg-natech-heart animate-pulse"></span>
@@ -100,10 +92,9 @@
         </div>
       </div>
 
-      <!-- Destaque Visual / Mascote -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="bg-natech-medium/60 border border-white/15 p-8 rounded-2xl shadow-2xl text-center max-w-sm w-full">
-          <img src="logo-natech.png" alt="Mascote Natech" class="w-56 h-auto mx-auto mb-4 rounded-lg" />
+          <img src="logo-natech.jpg" alt="Mascote Natech" class="w-56 h-auto mx-auto mb-4 rounded-lg" />
           <p class="text-sm text-sky-200 font-medium">
             Soluções digitais sob medida e suporte técnico de confiança.
           </p>
@@ -124,14 +115,12 @@
         </p>
       </div>
 
-      <!-- Grid com os 3 Serviços Escolhidos -->
       <div class="grid md:grid-cols-3 gap-8">
         
-        <!-- Card 1: Criação de Sites e Landing Pages -->
+        <!-- Card 1 -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-sky-400 transition flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 bg-natech-dark text-sky-400 rounded-xl flex items-center justify-center mb-6">
-              <!-- Ícone Globo/Web -->
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
               </svg>
@@ -148,11 +137,10 @@
           </ul>
         </div>
 
-        <!-- Card 2: Sistemas Web Sob Medida -->
+        <!-- Card 2 -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-sky-400 transition flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 bg-natech-dark text-sky-400 rounded-xl flex items-center justify-center mb-6">
-              <!-- Ícone Código/Sistema -->
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
@@ -169,11 +157,10 @@
           </ul>
         </div>
 
-        <!-- Card 3: Suporte e Manutenção de PCs -->
+        <!-- Card 3 -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-lg hover:border-sky-400 transition flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 bg-natech-dark text-sky-400 rounded-xl flex items-center justify-center mb-6">
-              <!-- Ícone Ferramenta/Computador -->
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
@@ -194,3 +181,18 @@
     </div>
   </section>
 
+  <!-- SEÇÃO DE PROJETOS -->
+  <section id="projetos" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-sky-600 font-semibold text-sm uppercase tracking-wider">Portfólio</span>
+          <h2 class="font-slab text-3xl font-bold text-natech-dark mt-2">Projetos Desenvolvidos</h2>
+        </div>
+        <p class="text-slate-600 text-sm max-w-md">
+          Exemplos reais de aplicações e soluções criadas para resolver problemas práticos do dia a dia.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Projeto 1 -->
