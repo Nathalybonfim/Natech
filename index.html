@@ -1,539 +1,107 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natech Soluções em T.I. | Sites, Sistemas e Suporte Técnico</title>
-  <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natech Soluções em T.I.</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
   <style>
-    :root {
-      --bg-dark: #072b49;
-      --bg-navy: #0b3b63;
-      --accent: #0ea5e9;
-      --accent-hover: #38bdf8;
-      --heart: #ef4444;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --bg-light: #f8fafc;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* CABEÇALHO */
-    header {
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .nav-wrapper {
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand img {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.05em;
-      display: block;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      color: #38bdf8;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 600;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    nav a.link {
-      color: #cbd5e1;
-      transition: color 0.2s;
-    }
-
-    nav a.link:hover {
-      color: #ffffff;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #072b49;
-      font-weight: 700;
-      padding: 12px 22px;
-      border-radius: 10px;
-      display: inline-block;
-      transition: background-color 0.2s, transform 0.2s;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background-color: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: inline-block;
-      transition: background-color 0.2s;
-    }
-
-    .btn-outline:hover {
-      background-color: rgba(255, 255, 255, 0.18);
-    }
-
-    /* HERO / DESTAQUE PRINCIPAL */
-    .hero {
-      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-navy) 100%);
-      color: #ffffff;
-      padding: 80px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #7dd3fc;
-      margin-bottom: 20px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--heart);
-      border-radius: 50%;
-    }
-
-    .hero h1 {
-      font-size: 2.75rem;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: #38bdf8;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      margin-bottom: 32px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .hero-card img {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
-      border-radius: 16px;
-      display: block;
-      margin: 0 auto 14px auto;
-    }
-
-    .hero-card span {
-      font-size: 0.82rem;
-      color: #bae6fd;
-      font-weight: 500;
-    }
-
-    /* SEÇÕES GERAIS */
-    section {
-      padding: 84px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 56px auto;
-    }
-
-    .section-tag {
-      color: #0284c7;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .section-header h2 {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    /* GRID DE SERVIÇOS */
-    .services-bg {
-      background-color: #ffffff;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .card {
-      background-color: var(--bg-light);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-      background-color: #ffffff;
-    }
-
-    .icon-box {
-      width: 52px;
-      height: 52px;
-      background-color: var(--bg-dark);
-      color: #38bdf8;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 22px;
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-dark);
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
-    }
-
-    .card ul {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .card ul li {
-      margin-bottom: 8px;
-    }
-
-    .card ul li::before {
-      content: "✓ ";
-      color: #0284c7;
-      font-weight: 700;
-    }
-
-    /* PORTFÓLIO */
-    .portfolio-bg {
-      background-color: #f1f5f9;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-    }
-
-    .project-card {
-      background-color: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-banner {
-      background: linear-gradient(135deg, var(--bg-dark), var(--bg-navy));
-      color: #ffffff;
-      padding: 44px 24px;
-      text-align: center;
-    }
-
-    .project-banner.alt {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-    }
-
-    .project-banner span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #38bdf8;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .project-banner h4 {
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .project-body {
-      padding: 28px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .project-body h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .project-body p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 24px;
-    }
-
-    .project-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      background-color: #f1f5f9;
-      color: #334155;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .project-link {
-      color: #0284c7;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* SOBRE */
-    .about-bg {
-      background-color: #ffffff;
-    }
-
-    .about-box {
-      max-width: 760px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .about-box h2 {
-      font-size: 2.1rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-
-    .about-box p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-
-    /* RODAPÉ E CONTATO */
-    footer {
-      background-color: var(--bg-dark);
-      color: #ffffff;
-      padding: 72px 0 36px 0;
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, var(--bg-navy), #1e293b);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 48px;
-    }
-
-    .cta-box h2 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-    color: #bae6fd;
-    font-size: 0.98rem;
-    }
-    
-    .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-size: 0.85rem;
-    color: #94a3b8;
-    }
-    
-    .footer-links {
-    display: flex;
-    gap: 24px;
-    }
-    .footer-links a:hover {
-    color: #ffffff;
-    }
-/* RESPONSIVO (CELULAR E TABLET) */
-   @media (max-width: 900px) {
-   .hero-grid,
-   .grid-3,
-   .grid-2 {
-   grid-template-columns: 1fr;
-   }
-   .hero {
-   text-align: center;
-   padding: 60px 0;
-   }
-   .hero h1 {
-   font-size: 2.1rem;
-   }
-   .hero p {
-   margin-left: auto;
-   margin-right: auto;
-   }
-   .hero-actions {
-   justify-content: center;
-   }
-   .cta-box {
-   flex-direction: column;
-   text-align: center;
-   padding: 32px 24px;
-   }
-   nav a.link {
-   display: none;
-   }
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { background: #072b49; color: #fff; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: bold; font-size: 20px; }
+    .brand img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+    .btn { background: #0ea5e9; color: #072b49; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; }
+    .hero { background: #0b3b63; color: #fff; padding: 64px 0; }
+    .hero-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 { font-size: 36px; margin-bottom: 16px; line-height: 1.2; }
+    .hero-text p { color: #cbd5e1; margin-bottom: 24px; font-size: 17px; }
+    .hero-img { background: rgba(255,255,255,0.08); padding: 20px; border-radius: 16px; text-align: center; }
+    .hero-img img { width: 220px; height: 220px; object-fit: cover; border-radius: 12px; display: block; margin: 0 auto 10px; }
+    .section { padding: 64px 0; }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 40px; color: #072b49; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .card h3 { color: #072b49; margin-bottom: 10px; font-size: 20px; }
+    .card p { color: #475569; font-size: 15px; }
+    footer { background: #072b49; color: #94a3b8; text-align: center; padding: 40px 20px; margin-top: 40px; }
+    footer h2 { color: #fff; margin-bottom: 12px; }
+    footer p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="favicon.jpg" alt="Natech">
+        <span>NATECH <small style="display:block; font-size:11px; color:#38bdf8; letter-spacing:2px;">SOLUÇÕES EM T.I.</small></span>
+      </a>
+      <a href="#contato" class="btn">Orçamento</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Tecnologia simples e eficiente para o seu negócio.</h1>
+        <p>Criação de sites profissionais, sistemas web sob medida e suporte especializado em manutenção de computadores.</p>
+        <a href="https://wa.me." target="_blank" class="btn">Falar no WhatsApp</a>
+      </div>
+      <div class="hero-img">
+        <img src="logo-natech.jpg" alt="Logotipo Natech">
+        <span style="font-size:13px; color:#bae6fd;">Sites • Sistemas • Suporte Técnico</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Nossos Serviços</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Criação de Sites e Landing Pages</h3>
+          <p>Páginas rápidas, modernas e adaptadas para celular que apresentam seu negócio e levam clientes direto ao seu WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h3>Sistemas Web Sob Medida</h3>
+          <p>Substitua controles manuais em caderno ou planilhas por sistemas online simples, organizados e acessíveis de qualquer lugar.</p>
+        </div>
+        <div class="card">
+          <h3>Suporte e Manutenção de PCs</h3>
+          <p>Formatação, backup, limpeza interna, troca de pasta térmica e upgrades (SSD e memória RAM) para deixar seu computador rápido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f1f5f9;">
+    <div class="container">
+      <h2 class="section-title">Projetos Desenvolvidos</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Controle de Empréstimo de Equipamentos</h3>
+          <p>Sistema web criado para substituir registros em papel por controle digital em tempo real de notebooks, tablets e chromebooks.</p>
+        </div>
+        <div class="card">
+          <h3>Sites Institucionais e Catálogos</h3>
+          <p>Desenvolvimento de páginas leves e responsivas com foco em carregamento rápido e integração direta com atendimento online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="container">
+      <h2>Precisa de ajuda com seu site, sistema ou computador?</h2>
+      <p>Chame no WhatsApp para tirar dúvidas ou pedir um orçamento sem compromisso.</p>
+      <a href="https://wa.me." target="_blank" class="btn" style="margin-bottom:24px;">Chamar no WhatsApp</a>
+      <p style="font-size:13px;">© 2026 Natech Soluções em T.I. — São Paulo, SP.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
