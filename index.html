@@ -1,3 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATECH Soluções em T.I.</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { background: #072b49; color: #fff; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: bold; font-size: 20px; }
+    .brand img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+    .btn { background: #0ea5e9; color: #072b49; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.2s; border: none; cursor: pointer; font-size: 15px; }
+    .btn:hover { background: #38bdf8; }
+    .hero { background: #0b3b63; color: #fff; padding: 64px 0; }
+    .hero-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 { font-size: 36px; margin-bottom: 16px; line-height: 1.2; }
+    .hero-text p { color: #cbd5e1; margin-bottom: 24px; font-size: 17px; }
+    .hero-img { background: rgba(255,255,255,0.08); padding: 20px; border-radius: 16px; text-align: center; }
+    .hero-img img { width: 220px; height: 220px; object-fit: cover; border-radius: 12px; display: block; margin: 0 auto 10px; }
+    .section { padding: 64px 0; }
+    .section-alt { background: #eef2f6; }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 12px; color: #072b49; }
+    .section-subtitle { text-align: center; color: #64748b; margin-bottom: 40px; font-size: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .card h3 { color: #072b49; margin-bottom: 10px; font-size: 20px; }
+    .card p { color: #475569; font-size: 15px; }
+    
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; max-width: 880px; margin: 0 auto; }
+    .project-card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.04); display: flex; flex-direction: column; }
+    .project-img { width: 100%; height: 200px; object-fit: cover; background: #cbd5e1; border-bottom: 1px solid #e2e8f0; }
+    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .project-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content; }
+    .project-body h3 { color: #072b49; font-size: 20px; margin-bottom: 10px; }
+    .project-body p { color: #475569; font-size: 15px; margin-bottom: 24px; flex: 1; }
+    .btn-outline { border: 2px solid #0ea5e9; color: #072b49; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; text-align: center; display: inline-block; transition: 0.2s; }
+    .btn-outline:hover { background: #0ea5e9; color: #fff; }
+
+    .stars { color: #f59e0b; font-size: 18px; margin-bottom: 10px; letter-spacing: 2px; }
+    .client-name { font-weight: bold; color: #072b49; margin-top: 16px; display: block; font-size: 15px; }
+    .client-service { font-size: 13px; color: #64748b; }
+    
+    .review-box { background: #fff; max-width: 560px; margin: 48px auto 0; padding: 32px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .review-box h3 { color: #072b49; margin-bottom: 6px; font-size: 20px; text-align: center; }
+    .review-box p { color: #64748b; font-size: 14px; text-align: center; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 14px; font-weight: bold; color: #072b49; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; color: #0f172a; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #0ea5e9; }
+
+    footer { background: #072b49; color: #94a3b8; text-align: center; padding: 40px 20px; }
+    footer h2 { color: #fff; margin-bottom: 12px; }
+    footer p { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="favicon.jpg" alt="Natech">
+        <span>NATECH <small style="display:block; font-size:11px; color:#38bdf8; letter-spacing:2px;">SOLUÇÕES EM T.I.</small></span>
+      </a>
+      <a href="#contato" class="btn">Orçamento</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Tecnologia simples e eficiente para a sua residência & negócio.</h1>
+        <p>Criação de sites profissionais, sistemas web sob medida e suporte especializado em manutenção de computadores.</p>
+        <a href="https://wa.me" target="_blank" class="btn">Falar no WhatsApp</a>
+      </div>
+      <div class="hero-img">
+        <img src="logo-natech.jpg" alt="Logotipo Natech">
+        <span style="font-size:13px; color:#bae6fd;">Sites • Sistemas • Suporte Técnico</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom: 40px;">Nossos Serviços</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Criação de Sites e Landing Pages</h3>
+          <p>Páginas rápidas, modernas e adaptadas para celular que apresentam seu negócio e levam clientes direto ao seu WhatsApp.</p>
+        </div>
+        <div class="card">
+          <h3>Sistemas Web Sob Medida</h3>
+          <p>Substitua controles manuais em caderno ou planilhas por sistemas online simples, organizados e acessíveis de qualquer lugar.</p>
+        </div>
+        <div class="card">
+          <h3>Suporte e Manutenção de Tablets, Notebooks e PCs</h3>
+          <p>Formatação, backup, limpeza interna, troca de pasta térmica e upgrades (SSD e memória RAM) para deixar seu computador mais rápido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Projetos em Destaque</h2>
+      <p class="section-subtitle">Soluções reais desenvolvidas para gestão de tecnologia e presença digital.</p>
+      
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="projeto-dispositivos.jpg" alt="Sistema Controle de Dispositivos Educacionais" class="project-img">
+          <div class="project-body">
+            <span class="project-tag">Sistema Web • Modo Offline</span>
+            <h3>Controle de Dispositivos Educacionais</h3>
+            <p>Sistema desenvolvido para a gestão de 224 aparelhos escolares (tablets, netbooks e chromebooks), com empréstimo em lote, histórico de movimentações e exportação de relatórios em planilha (.CSV).</p>
+            <a href="https://github.io" target="_blank" class="btn-outline">Acessar Sistema</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="projeto-ong.jpg" alt="Site ONG Casa de Maria" class="project-img">
+          <div class="project-body">
+            <span class="project-tag">Site Institucional & Acessibilidade</span>
+            <h3>Site ONG Casa de Maria</h3>
+            <p>Portal completo com recurso de alto contraste, galeria de fotos, depoimentos, indicadores de impacto social e canais diretos para captação de doações e voluntários.</p>
+            <a href="https://github.io" target="_blank" class="btn-outline">Visitar Site</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="section">
+    <div class="container">
+      <h2 class="section-title">Avaliações de Clientes</h2>
+      <p class="section-subtitle">Veja o que dizem quem já contratou nossos serviços de manutenção e tecnologia.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Meu notebook estava travando muito. Foi feita a limpeza interna e instalação de SSD, agora liga em segundos. Atendimento excelente!"</p>
+          <span class="client-name">Cliente Satisfeito</span>
+          <span class="client-service">Upgrade de SSD e Limpeza</span>
+        </div>
+
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Serviço muito rápido, honesto e bem explicado. Fez o backup dos meus arquivos e formatou o computador sem eu perder nada."</p>
+          <span class="client-name">Cliente Satisfeito</span>
+          <span class="client-service">Formatação e Backup</span>
+        </div>
+      </div>
+
+      <div class="review-box">
+        <h3>Avalie o seu atendimento</h3>
+        <p>Fez um conserto, manutenção ou site com a NATECH? Deixe sua opinião!</p>
+        
         <form onsubmit="enviarAvaliacaoWhatsApp(event)">
           <div class="form-group">
             <label for="nomeCliente">Seu Nome</label>
@@ -5,68 +165,3 @@
           </div>
 
           <div class="form-group">
-            <label for="servicoFeito">Serviço Realizado</label>
-            <select id="servicoFeito" required>
-              <option value="Manutenção / Conserto de PC ou Notebook">Manutenção / Conserto de PC ou Notebook</option>
-              <option value="Formatação / Backup / Upgrade">Formatação / Backup / Upgrade</option>
-              <option value="Suporte em Tablet / Chromebook">Suporte em Tablet / Chromebook</option>
-              <option value="Criação de Site ou Sistema">Criação de Site ou Sistema</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="notaCliente">Sua Nota</label>
-            <select id="notaCliente" required>
-              <option value="5 estrelas - Excelente">★★★★★ (5 estrelas - Excelente)</option>
-              <option value="4 estrelas - Muito bom">★★★★☆ (4 estrelas - Muito bom)</option>
-              <option value="3 estrelas - Bom">★★★☆☆ (3 estrelas - Bom)</option>
-              <option value="2 estrelas - Regular">★★☆☆☆ (2 estrelas - Regular)</option>
-              <option value="1 estrela - Ruim">★☆☆☆☆ (1 estrela - Ruim)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="comentarioCliente">Seu Comentário</label>
-            <textarea id="comentarioCliente" rows="3" placeholder="Conte como foi o atendimento e o resultado do serviço..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn" style="width: 100%; text-align: center;">Enviar Avaliação pelo WhatsApp</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contato">
-    <div class="container">
-      <h2>Precisa de ajuda com seu site, sistema ou computador?</h2>
-      <p>Chame no WhatsApp para tirar dúvidas ou pedir um orçamento sem compromisso.</p>
-      <a href="https://wa.me" target="_blank" class="btn" style="margin-bottom:24px;">Chamar no WhatsApp</a>
-      <p style="font-size:13px;">© 2026 Natech Soluções em T.I. — São Paulo, SP.</p>
-    </div>
-  </footer>
-
-  <script>
-    function enviarAvaliacaoWhatsApp(event) {
-      event.preventDefault();
-      var nome = document.getElementById('nomeCliente').value;
-      var servico = document.getElementById('servicoFeito').value;
-      var nota = document.getElementById('notaCliente').value;
-      var comentario = document.getElementById('comentarioCliente').value;
-      
-      var texto = "Olá! Gostaria de avaliar o serviço da NATECH:\n\n" +
-                  "*Nome:* " + nome + "\n" +
-                  "*Serviço:* " + servico + "\n" +
-                  "*Nota:* " + nota + "\n" +
-                  "*Comentário:* " + comentario;
-      
-      var numero = "5511977661218";
-      var protocolo = "https://";
-      var dominio = "://whatsapp.com";
-      var urlFinal = protocolo + dominio + numero + "&text=" + encodeURIComponent(texto);
-      
-      window.location.href = urlFinal;
-    }
-  </script>
-
-</body>
-</html>
