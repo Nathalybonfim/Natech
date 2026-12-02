@@ -160,69 +160,37 @@
         <h3>Avalie o seu atendimento</h3>
         <p>Fez um conserto, manutenção ou site com a NATECH? Deixe sua opinião!</p>
         
-        <form onsubmit="enviarAvaliacaoWhatsApp(event)">
+               <form onsubmit="enviarAvaliacaoWhatsApp(event)">
           <div class="form-group">
             <label for="nomeCliente">Seu Nome</label>
             <input type="text" id="nomeCliente" placeholder="Ex: Maria Silva" required>
           </div>
-          
-Serviço Realizado
-Manutenção / Conserto de PC ou Notebook
-Formatação / Backup / Upgrade
-Suporte em Tablet / Chromebook
-Criação de Site ou Sistema
 
-Sua Nota
-★★★★★ (5 estrelas - Excelente)
-★★★★☆ (4 estrelas - Muito bom)
-★★★☆☆ (3 estrelas - Bom)
-★★☆☆☆ (2 estrelas - Regular)
-★☆☆☆☆ (1 estrela - Ruim)
+          <div class="form-group">
+            <label for="servicoFeito">Serviço Realizado</label>
+            <select id="servicoFeito" required>
+              <option value="Manutenção / Conserto de PC ou Notebook">Manutenção / Conserto de PC ou Notebook</option>
+              <option value="Formatação / Backup / Upgrade">Formatação / Backup / Upgrade</option>
+              <option value="Suporte em Tablet / Chromebook">Suporte em Tablet / Chromebook</option>
+              <option value="Criação de Site ou Sistema">Criação de Site ou Sistema</option>
+            </select>
+          </div>
 
-                    </select>
-        </div>
+          <div class="form-group">
+            <label for="notaCliente">Sua Nota</label>
+            <select id="notaCliente" required>
+              <option value="5 estrelas - Excelente">★★★★★ (5 estrelas - Excelente)</option>
+              <option value="4 estrelas - Muito bom">★★★★☆ (4 estrelas - Muito bom)</option>
+              <option value="3 estrelas - Bom">★★★☆☆ (3 estrelas - Bom)</option>
+              <option value="2 estrelas - Regular">★★☆☆☆ (2 estrelas - Regular)</option>
+              <option value="1 estrela - Ruim">★☆☆☆☆ (1 estrela - Ruim)</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label for="comentarioCliente">Seu Comentário</label>
-          <textarea id="comentarioCliente" rows="3" placeholder="Conte como foi o atendimento e o resultado do serviço..." required></textarea>
-        </div>
+          <div class="form-group">
+            <label for="comentarioCliente">Seu Comentário</label>
+            <textarea id="comentarioCliente" rows="3" placeholder="Conte como foi o atendimento e o resultado do serviço..." required></textarea>
+          </div>
 
-        <button type="submit" class="btn" style="width: 100%; text-align: center;">Enviar Avaliação pelo WhatsApp</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer id="contato">
-  <div class="container">
-    <h2>Precisa de ajuda com seu site, sistema ou computador?</h2>
-    <p>Chame no WhatsApp para tirar dúvidas ou pedir um orçamento sem compromisso.</p>
-    <a href="https://wa.me" target="_blank" class="btn" style="margin-bottom:24px;">Chamar no WhatsApp</a>
-    <p style="font-size:13px;">© 2026 Natech Soluções em T.I. — São Paulo, SP.</p>
-  </div>
-</footer>
-
-<script>
-  function enviarAvaliacaoWhatsApp(event) {
-    event.preventDefault();
-    var nome = document.getElementById('nomeCliente').value;
-    var servico = document.getElementById('servicoFeito').value;
-    var nota = document.getElementById('notaCliente').value;
-    var comentario = document.getElementById('comentarioCliente').value;
-    
-    var texto = "Olá! Gostaria de avaliar o serviço da NATECH:\n\n" +
-                "*Nome:* " + nome + "\n" +
-                "*Serviço:* " + servico + "\n" +
-                "*Nota:* " + nota + "\n" +
-                "*Comentário:* " + comentario;
-    
-    var numero = "5511977661218";
-    var base = "https:" + "//wa.me/";
-    var linkWhatsApp = base + numero + "?text=" + encodeURIComponent(texto);
-    
-    window.open(linkWhatsApp, "_blank");
-  }
-</script>
-
-</body>
-</html>
+          <button type="submit" class="btn" style="width: 100%; text-align: center;">Enviar Avaliação pelo WhatsApp</button>
+        </form>
