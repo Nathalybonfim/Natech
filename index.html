@@ -165,3 +165,42 @@
             <label for="nomeCliente">Seu Nome</label>
             <input type="text" id="nomeCliente" placeholder="Ex: Maria Silva" required>
           </div>
+          
+Serviço Realizado
+Manutenção / Conserto de PC ou Notebook
+Formatação / Backup / Upgrade
+Suporte em Tablet / Chromebook
+Criação de Site ou Sistema
+
+Sua Nota
+★★★★★ (5 estrelas - Excelente)
+★★★★☆ (4 estrelas - Muito bom)
+★★★☆☆ (3 estrelas - Bom)
+★★☆☆☆ (2 estrelas - Regular)
+★☆☆☆☆ (1 estrela - Ruim)
+
+Seu Comentário
+Enviar Avaliação pelo WhatsApp
+
+
+Precisa de ajuda com seu site, sistema ou computador?
+Chame no WhatsApp para tirar dúvidas ou pedir um orçamento sem compromisso.
+Chamar no WhatsApp
+© 2026 Natech Soluções em T.I. — São Paulo, SP.
+
+          
+function enviarAvaliacaoWhatsApp(event) {
+  event.preventDefault();
+    var nome = document.getElementById('nomeCliente').value;
+    var servico = document.getElementById('servicoFeito').value;
+    var nota = document.getElementById('notaCliente').value;
+    var comentario = document.getElementById('comentarioCliente').value;
+    var texto = "Olá! Gostaria de avaliar o serviço da NATECH:\n\n" +
+    "Nome: " + nome + "\n" +
+    "Serviço: " + servico + "\n" +
+    "Nota: " + nota + "\n" +
+    "Comentário: " + comentario;
+    var numeroWhatsApp = "5511977661218";
+    var linkWhatsApp = "wa.me" + numeroWhatsApp + "?text=" + encodeURIComponent(texto);
+window.open(linkWhatsApp, "_blank");
+}
