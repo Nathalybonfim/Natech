@@ -58,36 +58,6 @@
     footer { background: #072b49; color: #94a3b8; text-align: center; padding: 40px 20px; }
     footer h2 { color: #fff; margin-bottom: 12px; }
     footer p { margin-bottom: 20px; }
-      
-    <script>
-    function enviarAvaliacaoWhatsApp(event) {
-      event.preventDefault();
-
-      const nome = document.getElementById('nomeCliente').value;
-      const servico = document.getElementById('servicoFeito').value;
-      const nota = document.getElementById('notaCliente').value;
-      const comentario = document.getElementById('comentarioCliente').value;
-
-      const mensagem = `*Nova Avaliação - NATECH*\n\n` +
-                       `*Nome:* ${nome}\n` +
-                       `*Serviço:* ${servico}\n` +
-                       `*Nota:* ${nota}\n` +
-                       `*Comentário:* ${comentario}`;
-
-      const telefone = "5511977661218";
-      const textoCodificado = encodeURIComponent(mensagem);
-
-      // Atenção à barra "/" depois de wa.me
-      const url = "https://wa.me" + telefone + "?text=" + textoCodificado;
-
-      // Abre direto no WhatsApp (funciona no PC e no celular sem bloqueio)
-      window.open(url, '_blank');
-    }
-  </script>
-
-</body>
-</html>
-
   </style>
 </head>
 <body>
@@ -135,7 +105,6 @@
       </div>
     </div>
   </section>
-
   <section id="projetos" class="section section-alt">
     <div class="container">
       <h2 class="section-title">Projetos em Destaque</h2>
@@ -148,7 +117,7 @@
             <span class="project-tag">Sistema Web • Modo Offline</span>
             <h3>Controle de Dispositivos Educacionais</h3>
             <p>Sistema desenvolvido para a gestão de 224 aparelhos escolares (tablets, netbooks e chromebooks), com empréstimo em lote, histórico de movimentações e exportação de relatórios em planilha (.CSV).</p>
-            <a href="https://nathalybonfim.github.io/controle-dispositivos-educacionais-mvp/" target="_blank" class="btn-outline">Acessar Sistema</a>
+            <a href="https://github.io" target="_blank" class="btn-outline">Acessar Sistema</a>
           </div>
         </div>
 
@@ -158,7 +127,7 @@
             <span class="project-tag">Site Institucional & Acessibilidade</span>
             <h3>Site ONG Casa de Maria</h3>
             <p>Portal completo com recurso de alto contraste, galeria de fotos, depoimentos, indicadores de impacto social e canais diretos para captação de doações e voluntários.</p>
-            <a href="https://nathalybonfim.github.io/ONG-CasadeMariaIII/" target="_blank" class="btn-outline">Visitar Site</a>
+            <a href="https://github.io" target="_blank" class="btn-outline">Visitar Site</a>
           </div>
         </div>
       </div>
@@ -190,7 +159,7 @@
         <h3>Avalie o seu atendimento</h3>
         <p>Fez um conserto, manutenção ou site com a NATECH? Deixe sua opinião!</p>
         
-               <form onsubmit="enviarAvaliacaoWhatsApp(event)">
+        <form onsubmit="enviarAvaliacaoWhatsApp(event)">
           <div class="form-group">
             <label for="nomeCliente">Seu Nome</label>
             <input type="text" id="nomeCliente" placeholder="Ex: Maria Silva" required>
@@ -224,3 +193,40 @@
 
           <button type="submit" class="btn" style="width: 100%; text-align: center;">Enviar Avaliação pelo WhatsApp</button>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <h2>NATECH Soluções em T.I.</h2>
+      <p>Atendimento ágil e transparente para residências e empresas.</p>
+      <a href="https://wa.me/5511977661218" target="_blank" class="btn">Fale Conosco no WhatsApp</a>
+    </div>
+  </footer>
+
+  <script>
+    function enviarAvaliacaoWhatsApp(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nomeCliente').value;
+      const servico = document.getElementById('servicoFeito').value;
+      const nota = document.getElementById('notaCliente').value;
+      const comentario = document.getElementById('comentarioCliente').value;
+
+      const mensagem = `*Nova Avaliação - NATECH*\n\n` +
+                       `*Nome:* ${nome}\n` +
+                       `*Serviço:* ${servico}\n` +
+                       `*Nota:* ${nota}\n` +
+                       `*Comentário:* ${comentario}`;
+
+      const telefone = "5511977661218";
+      const textoCodificado = encodeURIComponent(mensagem);
+      const url = "https://wa.me/" + telefone + "?text=" + textoCodificado;
+
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
