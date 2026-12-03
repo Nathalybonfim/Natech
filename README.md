@@ -23,21 +23,19 @@ A **Natech Soluções em T.I.** oferece atendimento próximo e descomplicado par
 
 #### 📂 Estrutura de Arquivos
 
-Natech/
-├── index.html          # Estrutura completa e estilos da página única
-├── logo-natech.jpg     # Logotipo oficial da Natech Soluções em T.I.
-├── favicon.jpg         # Ícone do mascote para a aba do navegador
-└── README.md           # Documentação do repositório
+Natech/ <br>
+├── index.html          # Estrutura completa e estilos da página única <br>
+├── logo-natech.jpg     # Logotipo oficial da Natech Soluções em T.I. <br>
+├── favicon.jpg         # Ícone do mascote para a aba do navegador <br>
+└── README.md           # Documentação do repositório <br>
 
 
 #### 💻 Como Executar Localmente
 
 1. Clone este repositório: 
-
 git clone https://github.com/Nathalybonfim/Natech.git
 
 2. Acesse a pasta do projeto: 
-
 cd Natech
 
 3. Abra o arquivo index.html diretamente no navegador de sua preferência.
@@ -46,3 +44,4 @@ cd Natech
 
 * **GitHub:** [@Nathalybonfim](https://github.com/Nathalybonfim)
 * **Localização:** São Paulo, SP — Atendimento local e remoto.
+* **Contato:** (11)97766-1218
