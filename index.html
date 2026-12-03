@@ -58,6 +58,38 @@
     footer { background: #072b49; color: #94a3b8; text-align: center; padding: 40px 20px; }
     footer h2 { color: #fff; margin-bottom: 12px; }
     footer p { margin-bottom: 20px; }
+      <script>
+    function enviarAvaliacaoWhatsApp(event) {
+      // Impede que a página recarregue ao enviar o formulário
+      event.preventDefault();
+
+      // Pega os valores preenchidos pelo cliente
+      const nome = document.getElementById('nomeCliente').value;
+      const servico = document.getElementById('servicoFeito').value;
+      const nota = document.getElementById('notaCliente').value;
+      const comentario = document.getElementById('comentarioCliente').value;
+
+      // Monta a mensagem formatada com negrito (*) e quebras de linha (\n)
+      const mensagem = `*Nova Avaliação - NATECH* 💻\n\n` +
+                       `*Nome:* ${nome}\n` +
+                       `*Serviço:* ${servico}\n` +
+                       `*Nota:* ${nota}\n` +
+                       `*Comentário:* ${comentario}`;
+
+      // Seu número do WhatsApp que já está no cabeçalho do site
+      const telefone = "5511977661218";
+
+      // Codifica o texto para link e abre o WhatsApp em uma nova aba
+      const textoCodificado = encodeURIComponent(mensagem);
+      const url = `https://wa.me{telefone}?text=${textoCodificado}`;
+
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
+
   </style>
 </head>
 <body>
